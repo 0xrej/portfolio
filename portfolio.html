@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rej — Web3 Marketing & Content Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0f;
+  --bg-card: #111119;
+  --bg-card-hover: #16161f;
+  --border: #1e1e2e;
+  --text: #e2e2e8;
+  --text-dim: #6b6b80;
+  --text-muted: #44445a;
+  --accent: #a855f7;
+  --accent-dim: #7c3aed;
+  --accent-glow: rgba(168, 85, 247, 0.15);
+  --cyan: #22d3ee;
+  --pink: #f472b6;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* Scanline overlay */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Grid background */
+.grid-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    linear-gradient(rgba(124, 58, 237, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 58, 237, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Matrix rain canvas */
+#matrix-rain {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+/* Glow orbs */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.1;
+  z-index: 0;
+  pointer-events: none;
+}
+.orb-1 { width: 600px; height: 600px; background: var(--accent); top: -200px; right: -200px; }
+.orb-2 { width: 400px; height: 400px; background: var(--cyan); bottom: 20%; left: -100px; opacity: 0.06; }
+.orb-3 { width: 500px; height: 500px; background: var(--accent-dim); top: 50%; right: -150px; opacity: 0.06; }
+
+/* Floating pixels */
+.pixel-container {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.pixel {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--accent);
+  opacity: 0;
+  animation: float-up 4s infinite;
+}
+@keyframes float-up {
+  0% { transform: translateY(0); opacity: 0.5; }
+  100% { transform: translateY(-30px); opacity: 0; }
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 16px 0;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: padding 0.3s;
+}
+nav .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-logo {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 14px;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+.nav-logo span { color: var(--text-dim); font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 300; }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 0 80px;
+}
+
+.hero-name {
+  font-family: 'Press Start 2P', cursive;
+  font-size: clamp(48px, 8vw, 80px);
+  color: var(--accent);
+  margin-bottom: 8px;
+  display: inline-block;
+  text-shadow: 3px 3px 0 rgba(124,58,237,0.3);
+}
+
+.hero-tag {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 1px solid var(--accent-dim);
+  border-radius: 100px;
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  margin-top: 16px;
+  background: var(--accent-glow);
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, var(--text), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--text-dim);
+  max-width: 600px;
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+.hero-sub strong { color: var(--accent); font-weight: 500; }
+
+.blink {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: var(--accent);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  cursor: pointer;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: left 0.5s;
+}
+.btn:hover::before { left: 100%; }
+.btn-primary { background: var(--accent); color: var(--bg); }
+.btn-primary:hover { background: #b97aff; box-shadow: 0 0 30px rgba(168, 85, 247, 0.3); }
+.btn-ghost { background: transparent; color: var(--text-dim); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--accent-dim); color: var(--accent); }
+
+/* ── SECTIONS ── */
+section { padding: 100px 0; }
+.section-label {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.section-label::before { content: '// '; color: var(--text-muted); }
+
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  margin-bottom: 48px;
+  color: var(--text);
+}
+
+.divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), var(--accent-dim), var(--border), transparent);
+}
+
+/* ── ABOUT ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.about-text { font-size: 15px; color: var(--text-dim); line-height: 1.9; }
+.about-text p { margin-bottom: 16px; }
+.about-text strong { color: var(--text); }
+
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.stat-card:hover::after { opacity: 1; }
+.stat-card:hover { border-color: var(--accent-dim); box-shadow: 0 0 20px var(--accent-glow); transform: scale(1.02); }
+.stat-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── EXPERIENCE ── */
+.timeline { position: relative; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, var(--accent-dim), var(--border), transparent);
+}
+
+.timeline-item {
+  padding-left: 40px;
+  margin-bottom: 48px;
+  position: relative;
+  transition: all 0.3s;
+}
+.timeline-item:hover { transform: translateX(4px); }
+.timeline-item::before {
+  content: '>';
+  position: absolute;
+  left: -5px; top: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.3s;
+}
+.timeline-item:hover::before { color: var(--cyan); text-shadow: 0 0 8px var(--cyan); }
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.timeline-role {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+}
+.timeline-date { font-size: 12px; color: var(--text-muted); letter-spacing: 1px; }
+.timeline-company {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.timeline-company a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.timeline-company a:hover {
+  color: var(--cyan);
+  text-decoration: underline;
+}
+.timeline-company .eco {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.timeline-desc { font-size: 13px; color: var(--text-dim); line-height: 1.8; }
+.timeline-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tag {
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  transition: all 0.3s;
+}
+.tag:hover { border-color: var(--accent-dim); color: var(--accent); background: var(--accent-glow); }
+
+/* ── PROJECTS ── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: all 0.3s;
+  overflow: hidden;
+  text-decoration: none;
+  display: block;
+}
+.project-card:hover {
+  border-color: var(--accent-dim);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3), 0 0 15px var(--accent-glow);
+}
+
+.project-preview {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, rgba(124,58,237,0.06), rgba(34,211,238,0.03));
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.project-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.project-card:hover .project-preview img { transform: scale(1.03); }
+.project-preview .placeholder {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.project-content { padding: 24px; }
+.project-type {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
+.project-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.project-desc {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+.project-link { font-size: 12px; color: var(--accent); letter-spacing: 1px; }
+
+.project-card.featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+.project-card.featured .project-preview {
+  height: 100%;
+  min-height: 260px;
+  border-bottom: none;
+  border-right: 1px solid var(--border);
+}
+
+/* ── SKILLS ── */
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.skill-group {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  transition: all 0.3s;
+}
+.skill-group:hover { border-color: var(--accent-dim); box-shadow: 0 0 20px var(--accent-glow); }
+.skill-group-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.skill-group-title::before { content: '$ '; color: var(--text-muted); }
+.skill-item {
+  font-size: 13px;
+  color: var(--text-dim);
+  padding: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+.skill-item:hover { color: var(--text); transform: translateX(4px); }
+.skill-item::before { content: '>'; color: var(--accent-dim); font-size: 11px; }
+
+/* ── ECOSYSTEMS ── */
+.eco-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.eco-badge {
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+  background: var(--bg-card);
+  transition: all 0.3s;
+}
+.eco-badge:hover { border-color: var(--accent-dim); color: var(--accent); background: var(--accent-glow); transform: translateY(-2px); }
+
+/* ── CONTACT ── */
+.contact-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.contact-box::before {
+  content: '';
+  position: absolute;
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  background: linear-gradient(135deg, var(--accent-dim), transparent, var(--cyan), transparent, var(--accent-dim));
+  border-radius: 18px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.contact-box:hover::before { opacity: 0.3; }
+.contact-box .section-title { margin-bottom: 16px; }
+.contact-sub { color: var(--text-dim); font-size: 14px; margin-bottom: 32px; }
+.contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.contact-link {
+  padding: 12px 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.contact-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-glow);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+/* ── FOOTER ── */
+footer { padding: 40px 0; text-align: center; border-top: 1px solid var(--border); }
+.footer-ascii { font-size: 10px; color: var(--text-muted); line-height: 1.3; margin-bottom: 16px; white-space: pre; }
+footer p { font-size: 12px; color: var(--text-muted); letter-spacing: 1px; }
+
+/* ── FADE IN ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* Staggered children */
+.fade-in.visible .timeline-item,
+.fade-in.visible .project-card,
+.fade-in.visible .skill-group {
+  opacity: 0;
+  animation: stagger-in 0.5s ease forwards;
+}
+@keyframes stagger-in { to { opacity: 1; } }
+.fade-in.visible .timeline-item:nth-child(1), .fade-in.visible .project-card:nth-child(1), .fade-in.visible .skill-group:nth-child(1) { animation-delay: 0.1s; }
+.fade-in.visible .timeline-item:nth-child(2), .fade-in.visible .project-card:nth-child(2), .fade-in.visible .skill-group:nth-child(2) { animation-delay: 0.2s; }
+.fade-in.visible .timeline-item:nth-child(3), .fade-in.visible .project-card:nth-child(3), .fade-in.visible .skill-group:nth-child(3) { animation-delay: 0.3s; }
+.fade-in.visible .timeline-item:nth-child(4), .fade-in.visible .project-card:nth-child(4) { animation-delay: 0.4s; }
+.fade-in.visible .timeline-item:nth-child(5), .fade-in.visible .project-card:nth-child(5) { animation-delay: 0.5s; }
+.fade-in.visible .project-card:nth-child(6) { animation-delay: 0.6s; }
+.fade-in.visible .project-card:nth-child(7) { animation-delay: 0.7s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .project-card.featured { grid-template-columns: 1fr; }
+  .project-card.featured .project-preview { border-right: none; border-bottom: 1px solid var(--border); min-height: 200px; }
+  .nav-links { display: none; }
+  .hero-name { font-size: 40px; }
+  .hero { padding: 100px 0 60px; }
+  section { padding: 60px 0; }
+  .contact-box { padding: 32px 20px; }
+}
+@media (max-width: 480px) {
+  .stat-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 28px; }
+  .hero-name { font-size: 32px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="matrix-rain"></canvas>
+<div class="grid-bg"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="pixel-container" id="pixels"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <a href="#" class="nav-logo">REJ<span>_web3</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-name">REJ</div>
+    <div class="hero-tag">Web3 Marketing & Content Specialist</div>
+    <h1>Building brands<br>that move crypto<br>forward.</h1>
+    <p class="hero-sub">
+      Marketing strategist & content creator with <strong>3+ years in crypto</strong>.
+      I craft high-engagement campaigns, produce scroll-stopping visuals,
+      and build communities that drive real protocol growth.<span class="blink"></span>
+    </p>
+    <div class="hero-cta">
+      <a href="#work" class="btn btn-primary">View my work &darr;</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about" class="fade-in">
+  <div class="container">
+    <div class="section-label">About</div>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm <strong>Rej</strong> — a Web3 marketing specialist and content creator
+          who helps crypto projects cut through the noise. From DeFi protocols and NFT platforms
+          to infrastructure plays and ecosystem launches — I build narratives that
+          resonate and campaigns that convert.
+        </p>
+        <p>
+          Currently working across multiple Web3 projects, driving go-to-market strategy,
+          content production, cross-protocol collaborations, and community growth.
+          I've partnered with teams of all sizes — from early-stage startups
+          to established ecosystem players — always focused on measurable impact.
+        </p>
+        <p>
+          I blend <strong>creative storytelling with data-driven execution</strong>.
+          Every campaign is backed by research, every visual serves a purpose,
+          and every collaboration is engineered to amplify reach and compound results.
+        </p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-number" data-target="3">0</span>
+          <span class="stat-label">Years in Crypto</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" data-target="5">0</span>
+          <span class="stat-label">Protocols Served</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" data-target="30">0</span>
+          <span class="stat-label">Campaigns Shipped</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">24/7</span>
+          <span class="stat-label">Crypto Native</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<section id="experience" class="fade-in">
+  <div class="container">
+    <div class="section-label">Experience</div>
+    <h2 class="section-title">Track Record</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <span class="timeline-role">Marketing Content Specialist</span>
+          <span class="timeline-date">2025 — Present</span>
+        </div>
+        <div class="timeline-company"><a href="https://x.com/hyperion_xyz" target="_blank">Hyperion</a> <span class="eco">// DEX, Aptos</span></div>
+        <div class="timeline-desc">
+          Leading end-to-end marketing execution for a next-gen DEX on Aptos. Developed and shipped
+          go-to-market campaigns aligned with product launches, managed cross-protocol collaborations
+          with Amnis Finance, Echo Protocol, and Backpack. Produced high-impact visual content including
+          motion graphics, campaign creatives, and brand assets. Drove measurable growth in followers,
+          engagement, and protocol visibility.
+        </div>
+        <div class="timeline-tags">
+          <span class="tag">GTM Strategy</span>
+          <span class="tag">Content Production</span>
+          <span class="tag">Collaborations</span>
+          <span class="tag">Motion Design</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <span class="timeline-role">Marketing & Content Specialist</span>
+          <span class="timeline-date">2025 — Present</span>
+        </div>
+        <div class="timeline-company"><a href="https://x.com/the_goblin_fi" target="_blank">Goblin Finance</a> <span class="eco">// Liquid Staking, Aptos</span></div>
+        <div class="timeline-desc">
+          Shaping brand identity and content strategy for a liquid staking protocol. Creating educational
+          and promotional content that simplifies complex DeFi mechanics for end users. Driving community
+          growth and protocol awareness through targeted campaigns and social media execution.
+        </div>
+        <div class="timeline-tags">
+          <span class="tag">Brand Strategy</span>
+          <span class="tag">Content Creation</span>
+          <span class="tag">Social Media</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <span class="timeline-role">Marketing & Content</span>
+          <span class="timeline-date">2025 — Feb 2026</span>
+        </div>
+        <div class="timeline-company"><a href="https://x.com/rhea_finance" target="_blank">Rhea Finance</a> <span class="eco">// Cross-Chain DEX, NEAR Ecosystem</span></div>
+        <div class="timeline-desc">
+          Created educational content to drive product awareness and onboarding within the NEAR community.
+          Analyzed user feedback and market trends to optimize strategies — contributed to the successful
+          Ledger integration launch. Designed visual-first campaigns and creative assets across social channels.
+        </div>
+        <div class="timeline-tags">
+          <span class="tag">Educational Content</span>
+          <span class="tag">Campaign Design</span>
+          <span class="tag">Visual Production</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <span class="timeline-role">Community Moderator</span>
+          <span class="timeline-date">Jun 2024 — Dec 2025</span>
+        </div>
+        <div class="timeline-company"><a href="https://www.dapdap.net/" target="_blank">DapDap</a> <span class="eco">// Multi-Chain Aggregator</span></div>
+        <div class="timeline-desc">
+          Managed and grew an engaged community across Discord and social platforms. Organized and hosted
+          community events, AMAs, and onboarding campaigns. Configured and maintained Discord server architecture
+          including roles, bots, and moderation workflows. Acted as a bridge between the community and the core team,
+          relaying feedback and surfacing user insights to inform product decisions.
+        </div>
+        <div class="timeline-tags">
+          <span class="tag">Community Management</span>
+          <span class="tag">Event Coordination</span>
+          <span class="tag">Discord Ops</span>
+          <span class="tag">User Feedback</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <span class="timeline-role">Marketing SEO Specialist</span>
+          <span class="timeline-date">Nov 2023 — Present</span>
+        </div>
+        <div class="timeline-company">Aionys <span class="eco">// IT Software Development Company</span></div>
+        <div class="timeline-desc">
+          Leading strategic SEO efforts — keyword research, semantic clustering, on-page optimization.
+          Publishing SEO-optimized articles, case studies, and blog content. Managing social presence on
+          LinkedIn and X/Twitter, driving organic traffic growth and aligning content with lead generation goals.
+        </div>
+        <div class="timeline-tags">
+          <span class="tag">SEO</span>
+          <span class="tag">Content Writing</span>
+          <span class="tag">Analytics</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- WORK -->
+<section id="work" class="fade-in">
+  <div class="container">
+    <div class="section-label">Work</div>
+    <h2 class="section-title">Selected Campaigns & Content</h2>
+    <div class="projects-grid">
+
+      <!-- 1. FEATURED: Hyperion x Backpack -->
+      <a href="https://x.com/hyperion_xyz/status/1973691682052038921" target="_blank" class="project-card featured">
+        <div class="project-preview">
+          <!-- SAVE IMAGE AS: images/hyperion-backpack.jpg -->
+          <img src="images/hyperion-backpack.jpg" alt="Hyperion x Backpack Collaboration">
+        </div>
+        <div class="project-content">
+          <div class="project-type">Video Content</div>
+          <div class="project-title">Hyperion x Backpack — Collaboration Video</div>
+          <div class="project-desc">
+            Produced a high-impact video for the integration of Backpack Wallet on Aptos, highlighting
+            the joint campaign between Hyperion and Backpack. Combined motion graphics with clear
+            product messaging to drive awareness of the new wallet integration across the Aptos ecosystem.
+          </div>
+          <div class="project-link">View on X &rarr;</div>
+        </div>
+      </a>
+
+      <!-- 2. Bridge.Boost.Earn Campaign -->
+      <a href="https://x.com/hyperion_xyz/status/1987878939751325755" target="_blank" class="project-card">
+        <div class="project-preview">
+          <!-- SAVE IMAGE AS: images/bridge-boost-earn.jpg -->
+          <img src="images/bridge-boost-earn.jpg" alt="Cross-Protocol Growth Campaign">
+        </div>
+        <div class="project-content">
+          <div class="project-type">Campaign</div>
+          <div class="project-title">Cross-Protocol Growth Campaign</div>
+          <div class="project-desc">
+            Designed and executed collaborative campaign to drive user acquisition and TVL growth.
+            Coordinated multi-protocol narrative across Aptos ecosystem partners.
+          </div>
+          <div class="project-link">View on X &rarr;</div>
+        </div>
+      </a>
+
+      <!-- 3. Hyperion x GMGN -->
+      <a href="https://x.com/hyperion_xyz/status/1953791268859109469" target="_blank" class="project-card">
+        <div class="project-preview">
+          <!-- SAVE IMAGE AS: images/hyperion-gmgn.jpg -->
+          <img src="images/hyperion-gmgn.jpg" alt="Hyperion x GMGN Community Campaign">
+        </div>
+        <div class="project-content">
+          <div class="project-type">Campaign</div>
+          <div class="project-title">Hyperion x GMGN Community Campaign</div>
+          <div class="project-desc">
+            Launched a community-driven collaboration campaign between Hyperion and GMGN.
+            Combined incentive mechanics with brand storytelling for maximum participation
+            and cross-community engagement.
+          </div>
+          <div class="project-link">View on X &rarr;</div>
+        </div>
+      </a>
+
+      <!-- 4. Goblin Finance — Building What Lasts -->
+      <a href="https://x.com/the_goblin_fi/status/2010746255623000074" target="_blank" class="project-card">
+        <div class="project-preview">
+          <!-- SAVE IMAGE AS: images/goblin-yield.jpg -->
+          <img src="images/goblin-yield.jpg" alt="Goblin Finance — Your Future Yield">
+        </div>
+        <div class="project-content">
+          <div class="project-type">Article</div>
+          <div class="project-title">Building What Lasts — Your Future Yield</div>
+          <div class="project-desc">
+            Authored a strategic narrative for Goblin Finance's shift toward sustainable DeFi —
+            covering stablecoin strategies, LST integrations, GoVault automation, and the
+            realignment of incentives toward long-term ecosystem health over short-term volume.
+          </div>
+          <div class="project-link">View on X &rarr;</div>
+        </div>
+      </a>
+
+      <!-- 5. Ethena Points Educational -->
+      <a href="https://x.com/hyperion_xyz/status/2032094408527544791" target="_blank" class="project-card">
+        <div class="project-preview">
+          <!-- SAVE IMAGE AS: images/ethena-points.jpg -->
+          <img src="images/ethena-points.jpg" alt="Hyperion x Ethena Educational Article">
+        </div>
+        <div class="project-content">
+          <div class="project-type">Educational</div>
+          <div class="project-title">Hyperion x Ethena — Educational Article</div>
+          <div class="project-desc">
+            Wrote an in-depth educational article explaining how users can earn Ethena Points
+            through Hyperion. Broke down the mechanics of Ethena's reward system and Hyperion's
+            integration to drive informed participation across both communities.
+          </div>
+          <div class="project-link">View on X &rarr;</div>
+        </div>
+      </a>
+
+      <!-- 6. Rhea Finance — NearIntents Article -->
+      <a href="https://x.com/rhea_finance/status/2021481423010660783" target="_blank" class="project-card">
+        <div class="project-preview">
+          <!-- SAVE IMAGE AS: images/nearintents.jpg -->
+          <img src="images/nearintents.jpg" alt="NearIntents Unified — Rhea Finance">
+        </div>
+        <div class="project-content">
+          <div class="project-type">Article</div>
+          <div class="project-title">The Alchemy of Motion: NearIntents Unified</div>
+          <div class="project-desc">
+            Authored a deep-dive article on Rhea Finance's NearIntents cross-chain architecture —
+            from intent-based trading philosophy to the pre-aggregation and post-aggregation
+            pipeline. Positioned the product as a borderless financial layer for Web3.
+          </div>
+          <div class="project-link">View on X &rarr;</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills" class="fade-in">
+  <div class="container">
+    <div class="section-label">Skills</div>
+    <h2 class="section-title">Tech & Tools</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Marketing</div>
+        <div class="skill-item">GTM Strategy</div>
+        <div class="skill-item">Social Media Marketing</div>
+        <div class="skill-item">Content Strategy</div>
+        <div class="skill-item">SEO & Analytics</div>
+        <div class="skill-item">Community Building</div>
+        <div class="skill-item">PR & Partnerships</div>
+        <div class="skill-item">Campaign Execution</div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Design & Production</div>
+        <div class="skill-item">Figma</div>
+        <div class="skill-item">After Effects</div>
+        <div class="skill-item">Photoshop</div>
+        <div class="skill-item">Motion Graphics</div>
+        <div class="skill-item">Brand Design</div>
+        <div class="skill-item">Video Production</div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">AI & Workflow</div>
+        <div class="skill-item">Veo 3</div>
+        <div class="skill-item">Sedance 2.0</div>
+        <div class="skill-item">Nano Banana</div>
+        <div class="skill-item">Claude / AI Writing</div>
+        <div class="skill-item">Perplexity Research</div>
+        <div class="skill-item">AI-Assisted Content</div>
+      </div>
+    </div>
+    <div style="margin-top: 48px;">
+      <div class="section-label">Ecosystems</div>
+      <div class="eco-row">
+        <div class="eco-badge">Ethereum</div>
+        <div class="eco-badge">Aptos</div>
+        <div class="eco-badge">NEAR</div>
+        <div class="eco-badge">Berachain</div>
+        <div class="eco-badge">Monad</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact" class="fade-in">
+  <div class="container">
+    <div class="contact-box">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Let's Build Together</h2>
+      <p class="contact-sub">
+        Open for full-time roles, consulting, and protocol collaborations.<br>
+        Currently based in Krakow, Poland — working fully remote.<span class="blink"></span>
+      </p>
+      <div class="contact-links">
+        <a href="https://x.com/rej_web3" target="_blank" class="contact-link">&#x1D54F; @rej_web3</a>
+        <a href="https://t.me/externalhash" target="_blank" class="contact-link">&#9992; @externalhash</a>
+        <a href="https://www.linkedin.com/in/iurii-kovalevskii-632092247/" target="_blank" class="contact-link">in LinkedIn</a>
+        <a href="mailto:iuriikovalevskii@gmail.com" class="contact-link">@ Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-ascii"> ┌─────────────────────────────────────┐
+ │  built different. built in web3.    │
+ └─────────────────────────────────────┘</div>
+    <p>&copy; 2026 Rej. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// ── Matrix rain ──
+const canvas = document.getElementById('matrix-rain');
+const ctx = canvas.getContext('2d');
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+const chars = '01アイウエオカキクケコ$€£¥∞≈≠±∑∏∫∂√∇';
+const fontSize = 14;
+let columns = Math.floor(canvas.width / fontSize);
+let drops = Array(columns).fill(1);
+function drawMatrix() {
+  ctx.fillStyle = 'rgba(10, 10, 15, 0.05)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#a855f7';
+  ctx.font = fontSize + 'px JetBrains Mono';
+  for (let i = 0; i < drops.length; i++) {
+    const text = chars[Math.floor(Math.random() * chars.length)];
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+    drops[i]++;
+  }
+}
+setInterval(drawMatrix, 50);
+
+// ── Floating pixels ──
+const pixelContainer = document.getElementById('pixels');
+function createPixel() {
+  const pixel = document.createElement('div');
+  pixel.className = 'pixel';
+  pixel.style.left = Math.random() * 100 + '%';
+  pixel.style.bottom = '-5px';
+  pixel.style.animationDuration = (3 + Math.random() * 4) + 's';
+  pixel.style.animationDelay = Math.random() * 2 + 's';
+  pixel.style.opacity = Math.random() * 0.4;
+  pixel.style.width = (2 + Math.random() * 3) + 'px';
+  pixel.style.height = pixel.style.width;
+  pixelContainer.appendChild(pixel);
+  setTimeout(() => pixel.remove(), 7000);
+}
+setInterval(createPixel, 300);
+
+// ── Fade-in on scroll ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ── Counter animation ──
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.target);
+      if (!target) return;
+      let current = 0;
+      const timer = setInterval(() => {
+        current += target / 25;
+        if (current >= target) { el.textContent = target + '+'; clearInterval(timer); }
+        else el.textContent = Math.floor(current) + '+';
+      }, 50);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stat-number[data-target]').forEach(el => counterObserver.observe(el));
+
+// ── Nav shrink ──
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.padding = window.scrollY > 80 ? '10px 0' : '16px 0';
+});
+</script>
+
+</body>
+</html>
